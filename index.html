@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glossa — 本地网页翻译</title>
+  <link rel="icon" type="image/png" href="icons/icon-32.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="Glossa" width="32" height="32" />
+        <div>
+          <h1>Glossa</h1>
+          <p class="tagline">纯本地机器翻译 · 文本不出浏览器</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge" id="engine-status">引擎未就绪</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="controls card">
+        <div class="lang-row">
+          <div class="field">
+            <label for="source-lang">源语言</label>
+            <select id="source-lang" class="select">
+              <option value="">加载中…</option>
+            </select>
+          </div>
+          <button type="button" class="swap-btn" id="swap-langs" title="交换语言" aria-label="交换语言">⇄</button>
+          <div class="field">
+            <label for="target-lang">目标语言</label>
+            <select id="target-lang" class="select">
+              <option value="">加载中…</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mode-row">
+          <label class="mode-option">
+            <input type="radio" name="mode" value="plain" checked />
+            <span>纯文本</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="html" />
+            <span>保留简单 HTML</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="editor card">
+        <div class="pane">
+          <div class="pane-header">
+            <span>原文</span>
+            <div class="pane-actions">
+              <button type="button" class="text-btn" id="clear-source">清空</button>
+              <button type="button" class="text-btn" id="paste-source">粘贴</button>
+            </div>
+          </div>
+          <textarea id="source-text" placeholder="在此输入或粘贴要翻译的文本…" rows="10"></textarea>
+          <div class="char-count"><span id="source-count">0</span> 字符</div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span>译文</span>
+            <div class="pane-actions">
+              <button type="button" class="text-btn" id="copy-target">复制</button>
+            </div>
+          </div>
+          <textarea id="target-text" placeholder="译文将显示在这里" rows="10" readonly></textarea>
+          <div class="char-count"><span id="target-count">0</span> 字符 · <span id="infer-time">—</span></div>
+        </div>
+      </section>
+
+      <section class="action-bar">
+        <button type="button" class="primary-btn" id="translate-btn" disabled>
+          <span id="btn-label">翻译</span>
+        </button>
+        <div class="progress-wrap" id="progress-wrap" hidden>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-text" id="progress-text">准备中…</p>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+
+      <section class="info card">
+        <h2>关于本项目</h2>
+        <ul>
+          <li>基于 <strong>Bergamot</strong> 引擎，模型在本地 WASM 中运行。</li>
+          <li><strong>完全本机</strong>：已内置各语言翻译模型，无外部翻译 API 请求。</li>
+          <li>所有翻译均在浏览器内完成，原文与译文不会离开本机。</li>
+         
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="fzstd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
