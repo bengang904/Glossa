@@ -324,15 +324,13 @@
       setProgress(5, "读取本地模型…");
       await ensureRoute(route);
 
-      const htmlMode =
-        document.querySelector('input[name="mode"]:checked')?.value === "html";
       const fragments = text.split("\n");
 
       setProgress(95, "正在翻译…");
       const result = await sendWorker("translate", {
         routeKey: route.key,
         fragments,
-        html: htmlMode,
+        html: false,
       });
 
       targetTextEl.value = result.fragments.join("\n");
