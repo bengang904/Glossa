@@ -374,3 +374,11 @@ textarea[readonly] {
     width: 100%;
   }
 }
+
+.progress-fill.indeterminate {
+  animation: glossa-progress-indeterminate 1.2s ease-in-out infinite;
+}
+@keyframes glossa-progress-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}

@@ -9,6 +9,7 @@
 
   const PIVOT = "en";
   const MODELS_BASE = "models/";
+  const MODEL_CACHE_NAME = "glossa-model-files-v1";
 
   const LANG_NAMES = {
     af: "Afrikaans",
@@ -97,6 +98,7 @@
   let ready = false;
   let busy = false;
   const loadedRoutes = new Set();
+  let persistentStorageRequest = null;
 
   function sendWorker(type, payload = {}) {
     return new Promise((resolve, reject) => {
@@ -174,10 +176,94 @@
     return null;
   }
 
-  async function fetchLocalBuffer(path, compressed) {
-    const resp = await fetch(MODELS_BASE + path);
-    if (!resp.ok) throw new Error("无法加载本地模型文件: " + path);
-    const buf = await resp.arrayBuffer();
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
+    if (bytes < 1024) return bytes + " B";
+    const units = ["KB", "MB", "GB", "TB"];
+    let value = bytes / 1024;
+    let unit = 0;
+    while (value >= 1024 && unit < units.length - 1) {
+      value /= 1024;
+      unit++;
+    }
+    return value.toFixed(2) + " " + units[unit];
+  }
+
+  async function readModelResponse(resp, onProgress, sourceLabel) {
+    const totalHeader = resp.headers.get("content-length");
+    const total = totalHeader ? Number(totalHeader) : 0;
+    let received = 0;
+    let buf;
+
+    if (resp.body && resp.body.getReader) {
+      const reader = resp.body.getReader();
+      const chunks = [];
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        received += value.byteLength;
+        onProgress?.(received, total, false, sourceLabel);
+      }
+      const bytes = new Uint8Array(received);
+      let offset = 0;
+      for (const chunk of chunks) {
+        bytes.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      buf = bytes.buffer;
+    } else {
+      buf = await resp.arrayBuffer();
+      received = buf.byteLength;
+      onProgress?.(received, total, false, sourceLabel);
+    }
+
+    onProgress?.(received, total, true, sourceLabel);
+    return buf;
+  }
+
+  async function fetchLocalBuffer(path, compressed, onProgress) {
+    const url = new URL(MODELS_BASE + path, document.baseURI).href;
+    let buf;
+    let cache = null;
+
+    if ("caches" in window) {
+      try {
+        if (navigator.storage && navigator.storage.persist && !persistentStorageRequest) {
+          persistentStorageRequest = navigator.storage.persist().catch(() => false);
+        }
+        if (persistentStorageRequest) await persistentStorageRequest;
+        cache = await caches.open(MODEL_CACHE_NAME);
+        const cached = await cache.match(url);
+        if (cached) {
+          buf = await readModelResponse(cached, onProgress, "浏览器缓存");
+        }
+      } catch (error) {
+        console.warn("模型缓存读取失败，将尝试网络获取:", error);
+        cache = null;
+      }
+    }
+
+    if (!buf) {
+      const resp = await fetch(url, { cache: "no-cache" });
+      if (!resp.ok) throw new Error("无法加载本地模型文件: " + path);
+      buf = await readModelResponse(resp, onProgress, "网络");
+
+      if (cache) {
+        try {
+          const cacheHeaders = new Headers(resp.headers);
+          cacheHeaders.delete("content-length");
+          cacheHeaders.set("content-length", String(buf.byteLength));
+          await cache.put(url, new Response(buf.slice(0), {
+            status: 200,
+            headers: cacheHeaders
+          }));
+        } catch (error) {
+          console.warn("模型已加载，但写入浏览器缓存失败:", error);
+        }
+      }
+    }
+
     const needDecompress =
       compressed === true ||
       (typeof path === "string" && path.endsWith(".zst"));
@@ -195,11 +281,16 @@
 
     const fileBuffers = {};
     const entries = Object.entries(meta.files);
-    let i = 0;
     for (const [ft, filename] of entries) {
-      i++;
-      setProgress((i / entries.length) * 80, "加载本地模型 " + pairK + " · " + ft);
-      fileBuffers[ft] = await fetchLocalBuffer(filename, meta.compressed);
+      fileBuffers[ft] = await fetchLocalBuffer(filename, meta.compressed, (received, total, done, sourceLabel) => {
+        const pct = total > 0 ? Math.min(100, received / total * 100) : null;
+        const detail = total > 0
+          ? `${formatBytes(received)} / ${formatBytes(total)} · ${pct.toFixed(1)}%`
+          : `${formatBytes(received)} · 总大小未知`;
+        const action = sourceLabel === "浏览器缓存" ? "读取缓存" : "下载模型";
+        setProgress(pct === null ? 0 : pct, `${action} ${pairK} · ${ft} · ${detail}`, pct === null);
+        if (done) setProgress(100, `${sourceLabel === "浏览器缓存" ? "缓存读取完成" : "文件接收完成"} ${pairK} · ${ft} · ${detail}`);
+      });
     }
 
     return {
@@ -211,13 +302,28 @@
   }
 
   async function ensureRoute(route) {
-    if (loadedRoutes.has(route.key)) return;
+    const status = await sendWorker("status");
+    if (status.loaded.includes(route.key)) {
+      loadedRoutes.add(route.key);
+      return;
+    }
+
+    loadedRoutes.delete(route.key);
     const inputs = [];
     for (const mk of route.models) {
       inputs.push(await prepareModelInput(mk));
     }
+
     setProgress(90, "装载到翻译引擎…");
-    await sendWorker("load-route", { routeKey: route.key, models: inputs });
+    const result = await sendWorker("load-route", {
+      routeKey: route.key,
+      models: inputs
+    });
+
+    if (!result.loaded.includes(route.key)) {
+      throw new Error("翻译路线加载失败: " + route.key);
+    }
+
     loadedRoutes.add(route.key);
     setProgress(100, "就绪");
   }
@@ -227,15 +333,17 @@
     statusEl.className = "status" + (type ? " " + type : "");
   }
 
-  function setProgress(pct, text) {
+  function setProgress(pct, text, indeterminate = false) {
     progressWrap.hidden = false;
-    progressFill.style.width = Math.min(100, Math.max(0, pct)) + "%";
+    progressFill.classList.toggle("indeterminate", indeterminate);
+    progressFill.style.width = indeterminate ? "35%" : Math.min(100, Math.max(0, pct)) + "%";
     progressText.textContent = text || "";
   }
 
   function hideProgress() {
     progressWrap.hidden = true;
     progressFill.style.width = "0%";
+    progressFill.classList.remove("indeterminate");
   }
 
   function fillLangSelects() {
