@@ -155,6 +155,8 @@
       alignment: "soft"
     });
     return new engine.TranslationModel(
+      input.sourceLanguage,
+      input.targetLanguage,
       config,
       aligned.model,
       aligned.lex ?? null,
