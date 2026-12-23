@@ -4,11 +4,11 @@
     "en->zh-Hans": {
       "sourceLanguage": "en",
       "targetLanguage": "zh-Hans",
-      "modelName": "model.enzh.intgemm.alphas.bin",
+      "modelName": "model.en-zh-Hans.bin",
       "compressed": true,
       "files": {
-        "model": "en-zh-Hans.model.zst",
         "lex": "en-zh-Hans.lex.zst",
+        "model": "en-zh-Hans.model.zst",
         "srcvocab": "en-zh-Hans.srcvocab.zst",
         "trgvocab": "en-zh-Hans.trgvocab.zst"
       }
@@ -16,22 +16,22 @@
     "zh-Hans->en": {
       "sourceLanguage": "zh-Hans",
       "targetLanguage": "en",
-      "modelName": "model.zhen.intgemm.alphas.bin",
+      "modelName": "model.zh-Hans-en.bin",
       "compressed": true,
       "files": {
-        "model": "zh-Hans-en.model.zst",
         "lex": "zh-Hans-en.lex.zst",
+        "model": "zh-Hans-en.model.zst",
         "vocab": "zh-Hans-en.vocab.zst"
       }
     },
     "en->zh-Hant": {
       "sourceLanguage": "en",
       "targetLanguage": "zh-Hant",
-      "modelName": "model.enzh.intgemm.alphas.bin",
+      "modelName": "model.en-zh-Hant.bin",
       "compressed": true,
       "files": {
-        "model": "en-zh-Hant.model.zst",
         "lex": "en-zh-Hant.lex.zst",
+        "model": "en-zh-Hant.model.zst",
         "srcvocab": "en-zh-Hant.srcvocab.zst",
         "trgvocab": "en-zh-Hant.trgvocab.zst"
       }
@@ -39,11 +39,11 @@
     "zh-Hant->en": {
       "sourceLanguage": "zh-Hant",
       "targetLanguage": "en",
-      "modelName": "model.zhen.intgemm.alphas.bin",
+      "modelName": "model.zh-Hant-en.bin",
       "compressed": true,
       "files": {
-        "model": "zh-Hant-en.model.zst",
         "lex": "zh-Hant-en.lex.zst",
+        "model": "zh-Hant-en.model.zst",
         "srcvocab": "zh-Hant-en.srcvocab.zst",
         "trgvocab": "zh-Hant-en.trgvocab.zst"
       }
@@ -51,11 +51,11 @@
     "en->ja": {
       "sourceLanguage": "en",
       "targetLanguage": "ja",
-      "modelName": "model.enja.intgemm.alphas.bin",
+      "modelName": "model.en-ja.bin",
       "compressed": true,
       "files": {
-        "model": "en-ja.model.zst",
         "lex": "en-ja.lex.zst",
+        "model": "en-ja.model.zst",
         "srcvocab": "en-ja.srcvocab.zst",
         "trgvocab": "en-ja.trgvocab.zst"
       }
@@ -63,387 +63,387 @@
     "ja->en": {
       "sourceLanguage": "ja",
       "targetLanguage": "en",
-      "modelName": "model.jaen.intgemm.alphas.bin",
+      "modelName": "model.ja-en.bin",
       "compressed": true,
       "files": {
-        "model": "ja-en.model.zst",
         "lex": "ja-en.lex.zst",
+        "model": "ja-en.model.zst",
         "vocab": "ja-en.vocab.zst"
       }
     },
     "en->ko": {
       "sourceLanguage": "en",
       "targetLanguage": "ko",
-      "modelName": "model.enko.intgemm.alphas.bin",
+      "modelName": "model.en-ko.bin",
       "compressed": true,
       "files": {
-        "model": "en-ko.model.zst",
         "lex": "en-ko.lex.zst",
-        "vocab": "en-ko.vocab.zst",
+        "model": "en-ko.model.zst",
         "srcvocab": "en-ko.srcvocab.zst",
-        "trgvocab": "en-ko.trgvocab.zst"
+        "trgvocab": "en-ko.trgvocab.zst",
+        "vocab": "en-ko.vocab.zst"
       }
     },
     "ko->en": {
       "sourceLanguage": "ko",
       "targetLanguage": "en",
-      "modelName": "model.koen.intgemm.alphas.bin",
+      "modelName": "model.ko-en.bin",
       "compressed": true,
       "files": {
-        "model": "ko-en.model.zst",
         "lex": "ko-en.lex.zst",
+        "model": "ko-en.model.zst",
         "vocab": "ko-en.vocab.zst"
       }
     },
     "en->de": {
       "sourceLanguage": "en",
       "targetLanguage": "de",
-      "modelName": "model.ende.intgemm.alphas.bin",
+      "modelName": "model.en-de.bin",
       "compressed": true,
       "files": {
-        "model": "en-de.model.zst",
         "lex": "en-de.lex.zst",
+        "model": "en-de.model.zst",
         "vocab": "en-de.vocab.zst"
       }
     },
     "de->en": {
       "sourceLanguage": "de",
       "targetLanguage": "en",
-      "modelName": "model.deen.intgemm.alphas.bin",
+      "modelName": "model.de-en.bin",
       "compressed": true,
       "files": {
-        "model": "de-en.model.zst",
         "lex": "de-en.lex.zst",
+        "model": "de-en.model.zst",
         "vocab": "de-en.vocab.zst"
       }
     },
     "en->fr": {
       "sourceLanguage": "en",
       "targetLanguage": "fr",
-      "modelName": "model.enfr.intgemm.alphas.bin",
+      "modelName": "model.en-fr.bin",
       "compressed": true,
       "files": {
-        "model": "en-fr.model.zst",
         "lex": "en-fr.lex.zst",
+        "model": "en-fr.model.zst",
         "vocab": "en-fr.vocab.zst"
       }
     },
     "fr->en": {
       "sourceLanguage": "fr",
       "targetLanguage": "en",
-      "modelName": "model.fren.intgemm.alphas.bin",
+      "modelName": "model.fr-en.bin",
       "compressed": true,
       "files": {
-        "model": "fr-en.model.zst",
         "lex": "fr-en.lex.zst",
+        "model": "fr-en.model.zst",
         "vocab": "fr-en.vocab.zst"
       }
     },
     "en->es": {
       "sourceLanguage": "en",
       "targetLanguage": "es",
-      "modelName": "model.enes.intgemm.alphas.bin",
+      "modelName": "model.en-es.bin",
       "compressed": true,
       "files": {
-        "model": "en-es.model.zst",
         "lex": "en-es.lex.zst",
+        "model": "en-es.model.zst",
         "vocab": "en-es.vocab.zst"
       }
     },
     "es->en": {
       "sourceLanguage": "es",
       "targetLanguage": "en",
-      "modelName": "model.esen.intgemm.alphas.bin",
+      "modelName": "model.es-en.bin",
       "compressed": true,
       "files": {
-        "model": "es-en.model.zst",
         "lex": "es-en.lex.zst",
+        "model": "es-en.model.zst",
         "vocab": "es-en.vocab.zst"
       }
     },
     "en->ru": {
       "sourceLanguage": "en",
       "targetLanguage": "ru",
-      "modelName": "model.enru.intgemm.alphas.bin",
+      "modelName": "model.en-ru.bin",
       "compressed": true,
       "files": {
-        "model": "en-ru.model.zst",
         "lex": "en-ru.lex.zst",
+        "model": "en-ru.model.zst",
         "vocab": "en-ru.vocab.zst"
       }
     },
     "ru->en": {
       "sourceLanguage": "ru",
       "targetLanguage": "en",
-      "modelName": "model.ruen.intgemm.alphas.bin",
+      "modelName": "model.ru-en.bin",
       "compressed": true,
       "files": {
-        "model": "ru-en.model.zst",
         "lex": "ru-en.lex.zst",
+        "model": "ru-en.model.zst",
         "vocab": "ru-en.vocab.zst"
       }
     },
     "en->pt": {
       "sourceLanguage": "en",
       "targetLanguage": "pt",
-      "modelName": "model.enpt.intgemm.alphas.bin",
+      "modelName": "model.en-pt.bin",
       "compressed": true,
       "files": {
-        "model": "en-pt.model.zst",
         "lex": "en-pt.lex.zst",
+        "model": "en-pt.model.zst",
         "vocab": "en-pt.vocab.zst"
       }
     },
     "pt->en": {
       "sourceLanguage": "pt",
       "targetLanguage": "en",
-      "modelName": "model.pten.intgemm.alphas.bin",
+      "modelName": "model.pt-en.bin",
       "compressed": true,
       "files": {
-        "model": "pt-en.model.zst",
         "lex": "pt-en.lex.zst",
+        "model": "pt-en.model.zst",
         "vocab": "pt-en.vocab.zst"
       }
     },
     "en->it": {
       "sourceLanguage": "en",
       "targetLanguage": "it",
-      "modelName": "model.enit.intgemm.alphas.bin",
+      "modelName": "model.en-it.bin",
       "compressed": true,
       "files": {
-        "model": "en-it.model.zst",
         "lex": "en-it.lex.zst",
+        "model": "en-it.model.zst",
         "vocab": "en-it.vocab.zst"
       }
     },
     "it->en": {
       "sourceLanguage": "it",
       "targetLanguage": "en",
-      "modelName": "model.iten.intgemm.alphas.bin",
+      "modelName": "model.it-en.bin",
       "compressed": true,
       "files": {
-        "model": "it-en.model.zst",
         "lex": "it-en.lex.zst",
+        "model": "it-en.model.zst",
         "vocab": "it-en.vocab.zst"
       }
     },
     "en->nl": {
       "sourceLanguage": "en",
       "targetLanguage": "nl",
-      "modelName": "model.ennl.intgemm.alphas.bin",
+      "modelName": "model.en-nl.bin",
       "compressed": true,
       "files": {
-        "model": "en-nl.model.zst",
         "lex": "en-nl.lex.zst",
+        "model": "en-nl.model.zst",
         "vocab": "en-nl.vocab.zst"
       }
     },
     "nl->en": {
       "sourceLanguage": "nl",
       "targetLanguage": "en",
-      "modelName": "model.nlen.intgemm.alphas.bin",
+      "modelName": "model.nl-en.bin",
       "compressed": true,
       "files": {
-        "model": "nl-en.model.zst",
         "lex": "nl-en.lex.zst",
+        "model": "nl-en.model.zst",
         "vocab": "nl-en.vocab.zst"
       }
     },
     "en->pl": {
       "sourceLanguage": "en",
       "targetLanguage": "pl",
-      "modelName": "model.enpl.intgemm.alphas.bin",
+      "modelName": "model.en-pl.bin",
       "compressed": true,
       "files": {
-        "model": "en-pl.model.zst",
         "lex": "en-pl.lex.zst",
+        "model": "en-pl.model.zst",
         "vocab": "en-pl.vocab.zst"
       }
     },
     "pl->en": {
       "sourceLanguage": "pl",
       "targetLanguage": "en",
-      "modelName": "model.plen.intgemm.alphas.bin",
+      "modelName": "model.pl-en.bin",
       "compressed": true,
       "files": {
-        "model": "pl-en.model.zst",
         "lex": "pl-en.lex.zst",
+        "model": "pl-en.model.zst",
         "vocab": "pl-en.vocab.zst"
       }
     },
     "en->tr": {
       "sourceLanguage": "en",
       "targetLanguage": "tr",
-      "modelName": "model.entr.intgemm.alphas.bin",
+      "modelName": "model.en-tr.bin",
       "compressed": true,
       "files": {
-        "model": "en-tr.model.zst",
         "lex": "en-tr.lex.zst",
+        "model": "en-tr.model.zst",
         "vocab": "en-tr.vocab.zst"
       }
     },
     "tr->en": {
       "sourceLanguage": "tr",
       "targetLanguage": "en",
-      "modelName": "model.tren.intgemm.alphas.bin",
+      "modelName": "model.tr-en.bin",
       "compressed": true,
       "files": {
-        "model": "tr-en.model.zst",
         "lex": "tr-en.lex.zst",
+        "model": "tr-en.model.zst",
         "vocab": "tr-en.vocab.zst"
       }
     },
     "en->ar": {
       "sourceLanguage": "en",
       "targetLanguage": "ar",
-      "modelName": "model.enar.intgemm.alphas.bin",
+      "modelName": "model.en-ar.bin",
       "compressed": true,
       "files": {
-        "model": "en-ar.model.zst",
         "lex": "en-ar.lex.zst",
+        "model": "en-ar.model.zst",
         "vocab": "en-ar.vocab.zst"
       }
     },
     "ar->en": {
       "sourceLanguage": "ar",
       "targetLanguage": "en",
-      "modelName": "model.aren.intgemm.alphas.bin",
+      "modelName": "model.ar-en.bin",
       "compressed": true,
       "files": {
-        "model": "ar-en.model.zst",
         "lex": "ar-en.lex.zst",
+        "model": "ar-en.model.zst",
         "vocab": "ar-en.vocab.zst"
       }
     },
     "en->hi": {
       "sourceLanguage": "en",
       "targetLanguage": "hi",
-      "modelName": "model.enhi.intgemm.alphas.bin",
+      "modelName": "model.en-hi.bin",
       "compressed": true,
       "files": {
-        "model": "en-hi.model.zst",
         "lex": "en-hi.lex.zst",
+        "model": "en-hi.model.zst",
         "vocab": "en-hi.vocab.zst"
       }
     },
     "hi->en": {
       "sourceLanguage": "hi",
       "targetLanguage": "en",
-      "modelName": "model.hien.intgemm.alphas.bin",
+      "modelName": "model.hi-en.bin",
       "compressed": true,
       "files": {
-        "model": "hi-en.model.zst",
         "lex": "hi-en.lex.zst",
+        "model": "hi-en.model.zst",
         "vocab": "hi-en.vocab.zst"
       }
     },
     "en->vi": {
       "sourceLanguage": "en",
       "targetLanguage": "vi",
-      "modelName": "model.envi.intgemm.alphas.bin",
+      "modelName": "model.en-vi.bin",
       "compressed": true,
       "files": {
-        "model": "en-vi.model.zst",
         "lex": "en-vi.lex.zst",
+        "model": "en-vi.model.zst",
         "vocab": "en-vi.vocab.zst"
       }
     },
     "vi->en": {
       "sourceLanguage": "vi",
       "targetLanguage": "en",
-      "modelName": "model.vien.intgemm.alphas.bin",
+      "modelName": "model.vi-en.bin",
       "compressed": true,
       "files": {
-        "model": "vi-en.model.zst",
         "lex": "vi-en.lex.zst",
+        "model": "vi-en.model.zst",
         "vocab": "vi-en.vocab.zst"
       }
     },
     "en->th": {
       "sourceLanguage": "en",
       "targetLanguage": "th",
-      "modelName": "model.enth.intgemm.alphas.bin",
+      "modelName": "model.en-th.bin",
       "compressed": true,
       "files": {
-        "model": "en-th.model.zst",
         "lex": "en-th.lex.zst",
+        "model": "en-th.model.zst",
         "vocab": "en-th.vocab.zst"
       }
     },
     "th->en": {
       "sourceLanguage": "th",
       "targetLanguage": "en",
-      "modelName": "model.then.intgemm.alphas.bin",
+      "modelName": "model.th-en.bin",
       "compressed": true,
       "files": {
-        "model": "th-en.model.zst",
         "lex": "th-en.lex.zst",
+        "model": "th-en.model.zst",
         "vocab": "th-en.vocab.zst"
       }
     },
     "en->id": {
       "sourceLanguage": "en",
       "targetLanguage": "id",
-      "modelName": "model.enid.intgemm.alphas.bin",
+      "modelName": "model.en-id.bin",
       "compressed": true,
       "files": {
-        "model": "en-id.model.zst",
         "lex": "en-id.lex.zst",
+        "model": "en-id.model.zst",
         "vocab": "en-id.vocab.zst"
       }
     },
     "id->en": {
       "sourceLanguage": "id",
       "targetLanguage": "en",
-      "modelName": "model.iden.intgemm.alphas.bin",
+      "modelName": "model.id-en.bin",
       "compressed": true,
       "files": {
-        "model": "id-en.model.zst",
         "lex": "id-en.lex.zst",
+        "model": "id-en.model.zst",
         "vocab": "id-en.vocab.zst"
       }
     },
     "en->uk": {
       "sourceLanguage": "en",
       "targetLanguage": "uk",
-      "modelName": "model.enuk.intgemm.alphas.bin",
+      "modelName": "model.en-uk.bin",
       "compressed": true,
       "files": {
-        "model": "en-uk.model.zst",
         "lex": "en-uk.lex.zst",
+        "model": "en-uk.model.zst",
         "vocab": "en-uk.vocab.zst"
       }
     },
     "uk->en": {
       "sourceLanguage": "uk",
       "targetLanguage": "en",
-      "modelName": "model.uken.intgemm.alphas.bin",
+      "modelName": "model.uk-en.bin",
       "compressed": true,
       "files": {
-        "model": "uk-en.model.zst",
         "lex": "uk-en.lex.zst",
+        "model": "uk-en.model.zst",
         "vocab": "uk-en.vocab.zst"
       }
     },
     "en->cs": {
       "sourceLanguage": "en",
       "targetLanguage": "cs",
-      "modelName": "model.encs.intgemm.alphas.bin",
+      "modelName": "model.en-cs.bin",
       "compressed": true,
       "files": {
-        "model": "en-cs.model.zst",
         "lex": "en-cs.lex.zst",
+        "model": "en-cs.model.zst",
         "vocab": "en-cs.vocab.zst"
       }
     },
     "cs->en": {
       "sourceLanguage": "cs",
       "targetLanguage": "en",
-      "modelName": "model.csen.intgemm.alphas.bin",
+      "modelName": "model.cs-en.bin",
       "compressed": true,
       "files": {
-        "model": "cs-en.model.zst",
         "lex": "cs-en.lex.zst",
+        "model": "cs-en.model.zst",
         "vocab": "cs-en.vocab.zst"
       }
     }
